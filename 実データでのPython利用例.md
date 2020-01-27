@@ -109,7 +109,7 @@ index.save() # save the index
 
 ### ANNGからONNGの生成
 
-次のようにして、ONNGはngt.Optimizerを利用してANNGから変換できません。
+次のようにして、ONNGはngt.Optimizerを利用してANNGから変換できます。
 
 ```
 import ngtpy
@@ -119,7 +119,7 @@ optimizer.set(num_of_outgoings = 10, num_of_incomings = 100)
 optimizer.execute("fasttext.anng", "fasttext.onng")
 ```
 
-*execute()* はパスの最適化と検索時の動的エッジ生成係数の最適化を行います。_num_of_outgoings_ と _num_of_incomings_ で、それぞれ、出力エッジと入力エッジの数を指定します。この例では入力エッジをANNG生成時のエッジ数と同じ100にしています。しかし、ANNGの実際のエッジ数は指定したエッジ数よりも多くなるので、入力エッジにより大きな値を指定できます。
+*execute()* はパスの最適化と検索時の動的エッジ生成係数の最適化を行います。_num_of_outgoings_ と _num_of_incomings_ で、それぞれ、出力エッジと入力エッジの数を指定します。この例では入力エッジをANNG生成時のエッジ数と同じ100にしています。しかし、ANNGの実際のエッジ数は指定したエッジ数よりも多くなるので、入力エッジより大きな値を指定できます。
 
 ### ONNGによる検索
 
