@@ -22,31 +22,33 @@ export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib
 Below is an example of data insertion and index construction
 
 ```
-// construct.cpp
-#include	"NGT/Index.h"
+// construct.cpp                                                                                                                             
+#include        "NGT/Index.h"
 using namespace std;
 int main(int argc, char **argv)
 {
-  NGT::Property	property;
-  property.dimension	= 128;
-  property.objectType	= NGT::ObjectSpace::ObjectType::Float;
-  property.distanceType	= NGT::Index::Property::DistanceType::DistanceTypeL2;
-  NGT::Index	index(property);
-  ifstream	is("./data/sift-dataset-5k.tsv");
-  string	line;
+  NGT::Property property;
+  property.dimension    = 128;
+  property.objectType   = NGT::ObjectSpace::ObjectType::Float;
+  property.distanceType = NGT::Index::Property::DistanceType::DistanceTypeL2;
+  std::string   path("anng");
+  NGT::Index::create(path, property);
+  NGT::Index    index(path);
+  ifstream      is("./data/sift-dataset-5k.tsv");
+  string        line;
   while (getline(is, line)) {
-    stringstream	linestream(line);
-    vector<float>	object;
+    stringstream        linestream(line);
+    vector<float>       object;
     while (!linestream.eof()) {
       float value;
       linestream >> value;
       object.push_back(value);
     }
-    object.resize(property.dimension);  // cut off unnecessary data in the file.
+    object.resize(property.dimension);  // cut off unnecessary data in the file.                                                             
     index.append(object);
   }
-  index.createIndex(16);	// 16 is the number of threads to construct.
-  index.saveIndex("anng");
+  index.createIndex(16);               // 16 is the number of threads to build indexes.                                                      
+  index.save();
   return 0;
 }
 ```
@@ -63,27 +65,27 @@ g++ -std=c++11 -o construct -lngt construct.cpp
 Below is an example of a nearest neighbor search with NGT::Index::search().
 
 ```
-// search.cpp
-#include	"NGT/Index.h"
+// search.cpp                                                                                                                                
+#include        "NGT/Index.h"
 using namespace std;
 int main(int argc, char **argv)
 {
-  NGT::Index	index("anng");
-  NGT::Property	property;
+  NGT::Index    index("anng", true);    // "true" means read only.                                                                           
+  NGT::Property property;
   index.getProperty(property);
-  ifstream	is("./data/sift-query-3.tsv");
-  string	line;
-  int		queryNo = 1;
+  ifstream      is("./data/sift-query-3.tsv");
+  string        line;
+  int           queryNo = 1;
   while (getline(is, line)) {
-    vector<float>	query;
-    stringstream	linestream(line);
+    vector<float>       query;
+    stringstream        linestream(line);
     while (!linestream.eof()) {
       float value;
       linestream >> value;
       query.push_back(value);
     }
-    NGT::SearchQuery		searchQuery(query);
-    NGT::ObjectDistances	results;
+    NGT::SearchQuery            searchQuery(query);
+    NGT::ObjectDistances        results;
     searchQuery.setResults(&results);
     searchQuery.setSize(5);
     index.search(searchQuery);

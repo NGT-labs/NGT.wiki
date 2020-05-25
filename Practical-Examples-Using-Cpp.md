@@ -28,24 +28,28 @@ with open('wiki-news-300d-1M-subword.vec', 'r') as fi,\
 Below is an example of how to construct an ANNG with cosine similarity for metric space.
 
 ```
-#include	"NGT/Index.h"
+// construct-fasttext.cpp                                                                                                                    
+#include        "NGT/Index.h"
 using namespace std;
 int main(int argc, char **argv)
 {
-  ifstream	is("objects.tsv");
-  string	line;
+  ifstream      is("objects.tsv");
+  string        line;
   getline(is, line);
-  stringstream	linestream(line);
-  NGT::Property	property;
+  stringstream  linestream(line);
+  NGT::Property property;
   size_t n;
   linestream >> n;
   linestream >> property.dimension;
-  property.objectType	= NGT::ObjectSpace::ObjectType::Float;
-  property.distanceType	= NGT::Index::Property::DistanceType::DistanceTypeCosine;
-  NGT::Index	index(property);
+  property.objectType   = NGT::ObjectSpace::ObjectType::Float;
+  property.distanceType = NGT::Index::Property::DistanceType::DistanceTypeCosine;
+  string path("fasttext.anng");
+  NGT::Index::create(path, property);
+  NGT::Index    index(path);
+  index.disableLog();
   while (getline(is, line)) {
-    stringstream	linestream(line);
-    vector<float>	object;
+    stringstream        linestream(line);
+    vector<float>       object;
     while (!linestream.eof()) {
       float value;
       linestream >> value;
@@ -53,33 +57,33 @@ int main(int argc, char **argv)
     }
     index.append(object);
   }
-  index.createIndex(16);	// 16 is the number of threads to construct.
-  index.saveIndex("fasttext.anng");
+  index.createIndex(16);        // 16 is the number of threads to construct.                                                                 
+  index.save();
   return 0;
 }
 ```
 
 The ANNG can be searched with a query by using the following program.
 ```
-// search-fasttext.cpp
-#include	"NGT/Index.h"
-#include	<sstream>
-#include	<iomanip>
+// search-fasttext.cpp                                                                                                                       
+#include        "NGT/Index.h"
+#include        <sstream>
+#include        <iomanip>
 using namespace std;
 int main(int argc, char **argv)
 {
-  ifstream		is("words.tsv");
-  string		word;
-  vector<string>	words;
+  ifstream              is("words.tsv");
+  string                word;
+  vector<string>        words;
   while (getline(is, word)) {
     words.push_back(word);
   }
-  NGT::Index		index("fasttext.anng");
-  int			queryID = 10001;
-  vector<float>		query;
+  NGT::Index            index("fasttext.anng", true);
+  int                   queryID = 10001;
+  vector<float>         query;
   index.getObjectSpace().getObject(queryID, query);
-  NGT::SearchQuery	searchQuery(query);
-  NGT::ObjectDistances	results;
+  NGT::SearchQuery      searchQuery(query);
+  NGT::ObjectDistances  results;
   searchQuery.setResults(&results);
   searchQuery.setSize(10);
   searchQuery.setEpsilon(0.1);
@@ -116,69 +120,4 @@ When a higher accuracy is needed, you can specify an *epsilon* value of *SearchQ
   searchQuery.setEpsilon(0.15);
 ```
 When a short query time is needed at the expense of accuracy, you can specify a smaller *epsilon* value.
-
-### ANNG generation to reconstruct ONNG
-
-Since further improvement of the search performance by using an ONNG can be expected, how to generate ONNG is described. ONNG generation requires an ANNG with more edges as the excess edges are removed to optimize the graph. Note that constructing an ANNG with too many edges requires more time. The following example shows the creation of an ANNG with 100 edges. Since 100 edges are considered excessive for most datasets, as fewer edges would be sufficient to achieve a high accuracy, this number can be reduced on the basis of the resultant accuracy of the dataset.
-      
-```
-#include	"NGT/Index.h"
-using namespace std;
-int main(int argc, char **argv)
-{
-  ifstream	is("objects.tsv");
-  string	line;
-  getline(is, line);
-  stringstream	linestream(line);
-  NGT::Property	property;
-  size_t n;
-  linestream >> n;
-  linestream >> property.dimension;
-  property.objectType		= NGT::ObjectSpace::ObjectType::Float;
-  property.distanceType		= NGT::Index::Property::DistanceType::DistanceTypeCosine;
-  property.edgeSizeForCreation	= 100;
-  NGT::Index	index(property);
-  while (getline(is, line)) {
-    stringstream	linestream(line);
-    vector<float>	object;
-    while (!linestream.eof()) {
-      float value;
-      linestream >> value;
-      object.push_back(value);
-    }
-    index.append(object);
-  }
-  index.createIndex(16);	// 16 is the number of threads to construct.
-  index.saveIndex("fasttext.anng-100");
-  return 0;
-}
-```
-
-### Conversion from ANNG to ONNG
-
-An ONNG can be converted from an ANNG with the NGT::GraphOptimizer as follows.
-
-```
-#include	"NGT/Index.h"
-#include	"NGT/GraphOptimizer.h"
-
-using namespace std;
-int main(int argc, char **argv)
-{
-  NGT::GraphOptimizer	optimizer;
-  optimizer.numOfOutgoingEdges = 10;
-  optimizer.numOfIncomingEdges = 100;
-  optimizer.execute("fasttext.anng-100", "fasttext.onng");
-  return 0;
-}
-```
-*execute()* executes pass adjustment and dynamic degree adjustment optimization. _numOfOutgoingEdges_ and _numOfIncomingEdges_ specify the number of outgoing edges and incoming edges, respectively. In this example, the number of incoming edges is the same as the number of edges for ANNG creation, i.e., 100. However, since the number of real edges of an ANNG is more than the specified number, a larger number of incoming edges can be specified.
-
-### Search with ONNG
-
-The search-fasttext.cpp above must be modified to use the ONNG by replacing 'fasttext.anng' with 'fasttext.onng' on the following line. 
-```
-  NGT::Index		index("fasttext.onng");
-```
-Even if the search time increases compared with the result of the first ANNG, the search accuracy of the ONNG should be higher. Therefore, since the *epsilon* value for an ANNG needs to be increased to acquire higher accuracies, the search time of an ANNG increases more than that of an ONNG.
 

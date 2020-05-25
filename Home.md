@@ -6,13 +6,16 @@ Neighborhood Graph and Tree for Indexing High-dimensional Data
 
 NGT provides commands and a library for performing high-speed approximate nearest neighbor searches against a large volume of data (several million to several 10 million items of data) in high dimensional vector data space.
 
-News
-----
-- 06/26/2019 Jaccard distance is available. (v1.7.6)
-- 06/10/2019 PyPI NGT package v1.7.5 is now available.
-- 01/17/2019 Python NGT can be installed via pip from PyPI. (v1.5.1)
-- 12/14/2018 [NGTQ](../blob/master/bin/ngtq/README.md) (NGT with Quantization) is now available. (v1.5.0)
-- 08/08/2018 [ONNG](../blob/master/README.md#onng) is now available. (v1.4.0)
+Key Features
+------------
+- Supported operating systems: Linux and macOS
+- Object additional registration and removal are available.
+- Objects beyond the memory size can be handled using [the shared memory (memory mapped file) option](README.md#shared-memory-use).
+- Supported distance functions: L1, L2, Cosine similarity, Angular, Hamming, and Jaccard
+- Data Types: 4 byte floating point number and 1 byte unsigned integer (binary data)
+- Supported languages: [Python](/python/README.md), [Ruby](https://github.com/ankane/ngt), [Go](https://github.com/yahoojapan/gongt), C, and C++
+- Distributed servers: [ngtd](https://github.com/yahoojapan/ngtd) and [vald](https://github.com/vdaas/vald)
+- [NGTQ](bin/ngtq/README.md) can handle billions of objects.
 
 Utilities
 ---------
@@ -24,6 +27,7 @@ Supported Programming Languages
 -------------------------------
 
 - [Python](../blob/master/python/README.md)
+- [Ruby](https://github.com/ankane/ngt) (Thanks Andrew!)
 - [Go](https://github.com/yahoojapan/gongt)
 - C
 - C++([sample code](../blob/master/bin/search/search.cpp))

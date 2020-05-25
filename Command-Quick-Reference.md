@@ -80,7 +80,7 @@ Specify the name of the file containing query data. This file consists of one it
 Specify the number of search results.
 
 **-e** *search_range_coefficient* (default = 0.1 *recommended*)  
-Specify the magnification coefficient of the search range. A larger value means greater accuracy but slower performance, while a smaller value means a drop in accuracy but faster performance. While it is desirable to adjust this value within the range of 0&ndash;0.3, a negative value may also be specified.
+Specify the magnification coefficient (epsilon) of the search range. A larger value means greater accuracy but slower performance, while a smaller value means a drop in accuracy but faster performance. While it is desirable to adjust this value within the range of 0&ndash;0.3, a negative value may also be specified.
 
 **-E** *max_no_of_edges* (default = value specified by the *create* command or 40)   
 Specify the maximum number of edges to be used in the search. This option is specified when conducting a search with fewer edges than the number of edges of each node on the graph.
@@ -89,28 +89,33 @@ Specify the maximum number of edges to be used in the search. This option is spe
 
 Construct the index with the reconstructed graph from the specified index.
 
-```
-ngt reconstruct-graph [-m mode] [-I graph_type] -o no_of_original_edges -i no_of_reverse_edge input_index reconstructed_index
-```
+      $ ngt reconstruct-graph [-m mode] [-I graph_type] -o no_of_outgoing_edges -i no_of_incoming_edges input_index reconstructed_index
 
 *input_index*  
 Specify the name of the existing index.
 
-*reconstructed_index*   
+*reconstructed_index*  
 Specify the name of the reconstructed index.
 
-**-o** *no_of_original_edges*   
-Specify the number of edges for each node to add to the reconstructed graph from the original graph. The specified number also means the lower bound of the outdegrees of the reconstructed graph.
+**-o** *no_of_outgoing_edges*   
+Specify the number of edges for each node to add to the reconstructed graph from the input graph. The specified number also means the lower bound of the outdegrees of the reconstructed graph.
 
-**-i** *no_of_reverse_edges*   
-Specify the number of edges for each node to add to the reconstructed graph from the original graph. Unlike *no_of_original_edges*, after the direction of the edges are reversed, the edges are added to the reconstructed graph. The specified number also means the lower bound of the indegrees of the reconstructed graph.
+**-i** *no_of_incoming_edges*  
+Specify the number of edges for each node to add to the reconstructed graph from the input graph. Unlike *no_of_ooutgoing_edges*, after the direction of the edges are reveresed, the edges are added to the reconstructed graph. The specified number also means the lower bound of the indegrees of the reconstructed graph.
 
 **-m** *mode*   
-Specify the mode of path adjustment.
-- __s__: no path adjustment.
-- __S__: path adjustment.
+Specify the mode of the shortcut reduction.
+- __S__: Shortcut reduction (default)
+- __s__: No shortcut reduction
 
-**-I** *graph_type*   
-Specify the type of the index specified as input index. For graphs other than ANNG, the index is reconstructed after first being converted to an ANNG.
+**-s** *mode*   
+Specify the mode of the search parameter optimization.
+- __s__: Search edge parameter optimization
+- __p__: Prefetch parameter optimization
+- __a__: Accuracy table generation
+- __-__: All of the above (default)
+
+**-I** *graph_type*    
+Specify the type of the specified index as input_index. For not ANNG, the index is converted to ANNG before graph reconstruction.
 - __a__: ANNG
-- __o__: Others
+- __o__: The others
