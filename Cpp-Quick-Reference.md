@@ -43,7 +43,7 @@ Specify the number of threads to build the index.
 ### void save()
 Save the index.
 
-### void disableLod()
+### void disableLog()
 Disable logging to the standard error.
 
 ### void search(SearchQuery &searchQuery)

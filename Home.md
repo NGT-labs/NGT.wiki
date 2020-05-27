@@ -13,38 +13,44 @@ Key Features
 - Objects beyond the memory size can be handled using [the shared memory (memory mapped file) option](README.md#shared-memory-use).
 - Supported distance functions: L1, L2, Cosine similarity, Angular, Hamming, and Jaccard
 - Data Types: 4 byte floating point number and 1 byte unsigned integer (binary data)
-- Supported languages: [Python](/python/README.md), [Ruby](https://github.com/ankane/ngt), [Go](https://github.com/yahoojapan/gongt), C, and C++
+- Supported languages: [Python](/python/README.md), [Ruby](https://github.com/ankane/ngt), [Rust](https://crates.io/crates/ngt), [Go](https://github.com/yahoojapan/gongt), C++, and C
 - Distributed servers: [ngtd](https://github.com/yahoojapan/ngtd) and [vald](https://github.com/vdaas/vald)
 - [NGTQ](bin/ngtq/README.md) can handle billions of objects.
 
 Utilities
 ---------
 
-- Command : [ngt](../blob/master/bin/ngt/README.md#command), [ngtq](../blob/master/bin/ngtq/README.md)
-- Server : [ngtd](https://github.com/yahoojapan/ngtd)
+- Command : [ngt](../blob/master/bin/ngt/README.md#command) and [ngtq](../blob/master/bin/ngtq/README.md)
+- Server : [ngtd](https://github.com/yahoojapan/ngtd) and [vald](https://github.com/vdaas/vald)
 
 Supported Programming Languages
 -------------------------------
 
 - [Python](../blob/master/python/README.md)
 - [Ruby](https://github.com/ankane/ngt) (Thanks Andrew!)
+- [Rust](https://crates.io/crates/ngt) (Thanks Romain!)
 - [Go](https://github.com/yahoojapan/gongt)
-- C
-- C++([sample code](../blob/master/bin/search/search.cpp))
+- C++ ([sample code](../blob/master/samples))
+- C ([C APIs](../blob/master/lib/NGT/Capi.h))
 
-License
--------
+Index Structure
+-------------
 
-Copyright (C) 2015-2019 Yahoo Japan Corporation
+<div align="center">
+<img src="assets/ngt-structure.png" width="50%">
+</div>
 
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this software except in compliance with the License. You may obtain a copy of the License at
+Search Flow
+---------------
+1. Seeds Acquisition   
+<div align="center">
+<img src="assets/techblog2-search.gif" width="50%">
+</div>
 
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and limitations under the License.
-
-Yahoo Japan Corporation has acquired several patents on the technologies used in this software. However, the patent rights shall not be exercised under Apache License Version 2.0, only when the patented techniques are used with this software.
+2. Graph Exploration   
+<div align="center">
+<img src="assets/ngt_movie1.gif" width="50%">
+</div>
 
 Publications
 ------------

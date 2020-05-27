@@ -25,7 +25,7 @@ The number of edges specified with _-S_ is a fixed value. However, it can be aut
 ```
 ngt create -d 300 -D c -E 50 -S -2 anng
 ```
-Since it is difficult to adjust these parameters above to fit your dataset, there are [optimization functions](Optimization-Examples-Using-Ngt-Command) to automatically optimize these parameters.
+Since it is difficult to adjust these parameters and coefficients above to fit your dataset, there are optimization functions ([Command](Optimization-Examples-Using-Ngt-Command)/[Python](https://ghe.corp.yahoo.co.jp/miwasaki/NGT-WIKI/wiki/Optimization-Examples-Using-Python)/[Cpp](https://ghe.corp.yahoo.co.jp/miwasaki/NGT-WIKI/wiki/Optimization-Examples-Using-Cpp)) to automatically optimize these parameters.
 
 ## ONNG
 Next is ONNG construction. As described above, an ONNG can be converted from an ANNG by using the following command.
@@ -41,7 +41,7 @@ First, an initial ONNG without edges is a graph in which the only nodes are extr
 ![graph reconstruction](assets/techblog4-ONNG-creation.gif)
 
 2. Shortcut reduction (pass adjustment)  
-Unnecessary (shortcut) paths are removed to decrease edges (see [this paper](https://arxiv.org/abs/1810.07355) for details).
+Unnecessary shortcut paths are removed to decrease edges (see [this paper](https://arxiv.org/abs/1810.07355) for details).
 
 3. Search coefficient optimization  
 The search coefficients to calculate the number of edges to explore are optimized .
@@ -50,6 +50,6 @@ The search coefficients to calculate the number of edges to explore are optimize
 Th size and offset for the memory prefetch during the search processing are optimized.
 
 5. Accuracy table generation  
-The accuracy table is a lookup table from accuracies to epsilons. When an expected accuracy is specified for search, indispensable epsilon value is converted from the specified accuracy with the table.
+The accuracy table is a lookup table from accuracies to epsilons. When an expected accuracy is specified for search, the indispensable epsilon value for the actual search is converted from the specified accuracy with the table.
 
 ONNG construction and optimization are completed with the above steps.
