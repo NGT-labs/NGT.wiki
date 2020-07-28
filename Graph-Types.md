@@ -25,7 +25,7 @@ The number of edges specified with _-S_ is a fixed value. However, it can be aut
 ```
 ngt create -d 300 -D c -E 50 -S -2 anng
 ```
-Since it is difficult to adjust these parameters and coefficients above to fit your dataset, there are optimization functions ([Command](Optimization-Examples-Using-Ngt-Command)/[Python](https://ghe.corp.yahoo.co.jp/miwasaki/NGT-WIKI/wiki/Optimization-Examples-Using-Python)/[Cpp](https://ghe.corp.yahoo.co.jp/miwasaki/NGT-WIKI/wiki/Optimization-Examples-Using-Cpp)) to automatically optimize these parameters.
+Since it is difficult to adjust these parameters and coefficients above to fit your dataset, there are optimization functions ([Command](Optimization-Examples-Using-Ngt-Command)/[Python](Optimization-Examples-Using-Python)/[Cpp](Optimization-Examples-Using-Cpp)) to automatically optimize these parameters.
 
 ## ONNG
 Next is ONNG construction. As described above, an ONNG can be converted from an ANNG by using the following command.
