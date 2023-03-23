@@ -8,7 +8,7 @@ Further improvement of the search performance can be achieved by additional proc
 The default number of initial edges for each node in a default graph (ANNG) is a fixed value 10. To optimize the number, first, the objects should be inserted without building indexes as follows. 
 
 ```
-/ construct-optimized-anng.cpp                                                                                                              
+// construct-optimized-anng.cpp                                                                                                              
 #include        "NGT/Index.h"
 using namespace std;
 int main(int argc, char **argv)
