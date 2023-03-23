@@ -58,7 +58,7 @@ The _./data/sift-dataset-5k.tsv_ is an object file that includes registered obje
 Run the command below and execute _construct_ in the top directory of NGT to refer the data files.
 
 ```
-g++ -std=c++11 -o construct -lngt construct.cpp 
+g++ -std=c++11 -o construct construct.cpp -lngt
 ```
 
 ### Nearest neighbor search
